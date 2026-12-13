@@ -1,0 +1,7 @@
+admission_type,encounters,readmit_rate_pct
+Emergency,53990,11.52
+Urgent,18480,11.18
+NULL,5291,11.08
+Elective,18869,10.39
+Not Available,4785,10.34
+Not Mapped,320,8.44

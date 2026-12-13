@@ -1,0 +1,75 @@
+{
+  "name": "Hospital Readmissions Theme",
+  "dataColors": [
+    "#F2994A",
+    "#1A7F8E",
+    "#0F2D3D",
+    "#F26B5B",
+    "#8FB8C4",
+    "#6B7C85",
+    "#B7DCD6",
+    "#D9822B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F2D3D",
+  "tableAccent": "#1A7F8E",
+  "good": "#1A7F8E",
+  "neutral": "#F2994A",
+  "bad": "#F26B5B",
+  "maximum": "#F26B5B",
+  "center": "#F2994A",
+  "minimum": "#1A7F8E",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#0F2D3D"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#6B7C85"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#0F2D3D"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#0F2D3D"
+              }
+            },
+            "fontSize": 13
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F2F6F7"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+check_name,orphans
+encounters without patient,0
+encounters without admission type,0
+encounters without discharge disposition,0
+encounters without admission source,0

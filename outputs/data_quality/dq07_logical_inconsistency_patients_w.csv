@@ -1,0 +1,4 @@
+discharge_category,readmitted,encounters
+Expired / Hospice,<30,43
+Expired / Hospice,>30,43
+Expired / Hospice,NO,2337

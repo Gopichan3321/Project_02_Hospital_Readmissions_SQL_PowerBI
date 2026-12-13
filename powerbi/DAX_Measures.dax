@@ -1,0 +1,91 @@
+// ============================================================
+// Project 2 - Hospital Patient Admissions & Readmissions
+// DAX measures. Table names used below:
+//   Encounters  = vw_encounter_details
+//   Medications = vw_medications_flat
+// Create a table "_Measures" (Home > Enter data) and add the measures there.
+// ============================================================
+
+// ---------- Core KPIs ----------
+Total Encounters = COUNTROWS(Encounters)
+
+Unique Patients = DISTINCTCOUNT(Encounters[patient_nbr])
+
+Readmitted 30d = SUM(Encounters[readmitted_30d])
+
+Readmission Rate = DIVIDE([Readmitted 30d], [Total Encounters], 0)
+
+// Excludes patients who died or went to hospice (they cannot be readmitted)
+Eligible Encounters = SUM(Encounters[readmission_eligible])
+
+Readmission Rate (Eligible) =
+DIVIDE(
+    CALCULATE([Readmitted 30d], Encounters[readmission_eligible] = 1),
+    [Eligible Encounters],
+    0
+)
+
+Avg Length of Stay = AVERAGE(Encounters[time_in_hospital])
+
+Avg Medications = AVERAGE(Encounters[num_medications])
+
+// ---------- Benchmarks ----------
+Overall Readmission Rate = CALCULATE([Readmission Rate], ALL(Encounters))
+
+Rate Gap vs Overall = [Readmission Rate] - [Overall Readmission Rate]
+
+Readmission Lift = DIVIDE([Readmission Rate], [Overall Readmission Rate], 0)
+
+Share of Encounters = DIVIDE([Total Encounters], CALCULATE([Total Encounters], ALL(Encounters)), 0)
+
+Share of Readmissions = DIVIDE([Readmitted 30d], CALCULATE([Readmitted 30d], ALL(Encounters)), 0)
+
+// ---------- Prior hospital use ----------
+High Prior Use Rate = CALCULATE([Readmission Rate], Encounters[number_inpatient] >= 3)
+
+Low Prior Use Rate = CALCULATE([Readmission Rate], Encounters[number_inpatient] = 0)
+
+Prior Use Multiple = DIVIDE([High Prior Use Rate], [Low Prior Use Rate], 0)
+
+// ---------- HbA1c testing ----------
+HbA1c Tested Rate = CALCULATE([Readmission Rate], Encounters[a1c_tested] = "Tested")
+
+HbA1c Not Tested Rate = CALCULATE([Readmission Rate], Encounters[a1c_tested] = "Not tested")
+
+HbA1c Tested Share = DIVIDE(CALCULATE([Total Encounters], Encounters[a1c_tested] = "Tested"), [Total Encounters], 0)
+
+// ---------- Risk score (calculated columns on the Encounters table) ----------
+// Same rule as SQL query Q15. Add with Table tools > New column.
+Risk Score =
+    SWITCH(TRUE(), Encounters[number_inpatient] >= 2, 2, Encounters[number_inpatient] = 1, 1, 0)
+    + IF(Encounters[number_emergency] >= 1, 1, 0)
+    + IF(Encounters[discharge_category] = "Facility transfer", 1, 0)
+    + IF(Encounters[number_diagnoses] >= 9, 1, 0)
+    + IF(Encounters[time_in_hospital] >= 7, 1, 0)
+
+Risk Band =
+    SWITCH(TRUE(), Encounters[Risk Score] >= 3, "High (3+)", Encounters[Risk Score] = 2, "Medium (2)", "Low (0-1)")
+
+Risk Band Sort =
+    SWITCH(Encounters[Risk Band], "Low (0-1)", 1, "Medium (2)", 2, 3)
+
+// ---------- Medications table ----------
+Drug Prescriptions = COUNTROWS(Medications)
+
+Drug Readmission Rate = AVERAGE(Medications[readmitted_30d])
+
+// ---------- Conditional formatting and dynamic text ----------
+Lift Color =
+SWITCH(
+    TRUE(),
+    [Readmission Lift] >= 1.3, "#F26B5B",
+    [Readmission Lift] >= 1.0, "#F2994A",
+    "#1A7F8E"
+)
+
+Insight Prior Use =
+"Patients with 3+ inpatient visits in the past year are readmitted at " & FORMAT([High Prior Use Rate], "0.0%") &
+" vs " & FORMAT([Low Prior Use Rate], "0.0%") & " for patients with none (" & FORMAT([Prior Use Multiple], "0.0") & "x)."
+
+Selected Title =
+"Readmission overview: " & IF(ISFILTERED(Encounters[age_group]), "filtered by age group", "all patients")

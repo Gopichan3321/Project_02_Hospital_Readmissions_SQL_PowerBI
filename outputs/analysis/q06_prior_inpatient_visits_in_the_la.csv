@@ -1,0 +1,5 @@
+prior_inpatient_bucket,encounters,readmit_rate_pct,lift_vs_overall
+0,67630,8.44,0.76
+1,19521,12.92,1.16
+2,7566,17.43,1.56
+3+,7049,25.66,2.30

@@ -1,0 +1,4 @@
+patient_group,patients,encounters,pct_of_encounters,readmissions,pct_of_readmissions,readmit_rate_pct
+1 visit,54745,54745,53.79,2166,19.07,3.96
+2-3 visits,13762,30852,30.32,5034,44.33,16.32
+4+ visits,3011,16169,15.89,4157,36.60,25.71

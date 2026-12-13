@@ -1,0 +1,5 @@
+a1c_tested,medication_change,encounters,readmit_rate_pct
+Not tested,Changed,37521,12.23
+Not tested,No change,47227,10.78
+Tested,Changed,9490,10.21
+Tested,No change,7528,9.39

@@ -1,0 +1,13 @@
+race,gender,encounters,readmit_rate_pct
+AfricanAmerican,Female,11695,11.08
+AfricanAmerican,Male,7462,11.44
+Asian,Female,309,7.77
+Asian,Male,294,12.24
+Caucasian,Female,39755,11.49
+Caucasian,Male,36458,11.09
+Hispanic,Female,1087,9.02
+Hispanic,Male,941,12.11
+Other,Female,798,10.53
+Other,Male,837,9.32
+Unknown,Female,1061,7.82
+Unknown,Male,1066,7.50

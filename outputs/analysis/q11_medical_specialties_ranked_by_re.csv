@@ -1,0 +1,17 @@
+rate_rank,medical_specialty,encounters,readmitted_30d,readmit_rate_pct
+1,Nephrology,1613,248,15.38
+2,Surgery-Vascular,533,74,13.88
+3,Psychiatry,854,104,12.18
+4,Family/GeneralPractice,7440,883,11.87
+5,InternalMedicine,14635,1646,11.25
+6,Emergency/Trauma,7565,846,11.18
+7,Surgery-General,3099,342,11.04
+8,Pulmonology,871,96,11.02
+9,Gastroenterology,564,62,10.99
+10,Orthopedics,1400,151,10.79
+11,Urology,685,68,9.93
+12,Radiologist,1140,103,9.04
+13,Cardiology,5352,425,7.94
+14,Orthopedics-Reconstructive,1233,92,7.46
+15,Surgery-Cardiovascular/Thoracic,652,43,6.60
+16,ObstetricsandGynecology,671,32,4.77

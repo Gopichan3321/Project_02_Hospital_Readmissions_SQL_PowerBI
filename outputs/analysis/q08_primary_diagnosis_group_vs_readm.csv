@@ -1,0 +1,11 @@
+primary_diagnosis_group,encounters,readmit_rate_pct
+Unknown,21,23.81
+Diabetes,8757,12.98
+Injury,6974,12.25
+Other,18172,11.48
+Circulatory,30437,11.45
+Genitourinary,5117,10.85
+Digestive,9475,10.71
+Neoplasms,3433,10.08
+Respiratory,14423,9.73
+Musculoskeletal,4957,9.50

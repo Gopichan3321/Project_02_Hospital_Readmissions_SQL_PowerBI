@@ -1,0 +1,10 @@
+admission_type,volume_rank,medical_specialty,encounters,readmit_rate_pct
+Elective,1,Unknown,6766,10.60
+Elective,2,Cardiology,1730,9.13
+Elective,3,Surgery-General,1158,11.40
+Emergency,1,Unknown,33245,11.80
+Emergency,2,InternalMedicine,9580,10.90
+Emergency,3,Family/GeneralPractice,3485,12.68
+Urgent,1,Unknown,5485,11.80
+Urgent,2,Emergency/Trauma,4199,11.29
+Urgent,3,InternalMedicine,2530,11.15

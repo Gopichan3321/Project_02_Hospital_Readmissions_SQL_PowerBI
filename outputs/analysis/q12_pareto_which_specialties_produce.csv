@@ -1,0 +1,11 @@
+medical_specialty,readmitted_30d,pct_of_readmissions,cumulative_pct
+Unknown,5781,50.90,50.90
+InternalMedicine,1646,14.49,65.40
+Family/GeneralPractice,883,7.77,73.17
+Emergency/Trauma,846,7.45,80.62
+Cardiology,425,3.74,84.36
+Surgery-General,342,3.01,87.37
+Nephrology,248,2.18,89.56
+Orthopedics,151,1.33,90.89
+Psychiatry,104,0.92,91.80
+Radiologist,103,0.91,92.71
